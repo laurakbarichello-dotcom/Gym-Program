@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gym Program">
+<title>Pull-Up &amp; Muscle Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'DM Sans',sans-serif;background:#f8f8f6;min-height:100vh;color:#1a1a2e;}
+.serif{font-family:'Playfair Display',serif;}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px;}
+/* Header */
+.header{padding:36px 18px 24px;max-width:780px;margin:0 auto;}
+.eyebrow{font-size:11px;letter-spacing:.15em;color:#7c3aed;text-transform:uppercase;margin-bottom:10px;font-weight:600;}
+.h1{font-family:'Playfair Display',serif;font-size:clamp(26px,6vw,44px);font-weight:900;line-height:1.1;margin-bottom:10px;color:#0f0f1a;}
+.h1 span{color:#7c3aed;}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.stat-box{background:#fff;border:1px solid #e8e8f0;border-radius:8px;padding:8px 14px;}
+.stat-val{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#0f0f1a;}
+.stat-lbl{font-size:10px;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;}
+/* Tabs */
+.tabs{display:flex;gap:8px;padding:0 18px;max-width:780px;margin:0 auto 22px;}
+.tab-btn{cursor:pointer;border:none;padding:10px 20px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .2s;border-radius:8px;}
+.tab-btn.on{background:#7c3aed;color:#fff;}
+.tab-btn.off{background:#fff;color:#6b7280;border:1px solid #e5e7eb;}
+.tab-btn.off:hover{background:#f3f0ff;color:#7c3aed;}
+/* Section label */
+.sec-label{font-size:10px;letter-spacing:.12em;color:#9ca3af;text-transform:uppercase;margin-bottom:10px;font-weight:600;}
+/* Toggle buttons */
+.tog-btn{cursor:pointer;background:#fff;border:1px solid #e5e7eb;color:#374151;padding:9px 16px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;transition:all .2s;margin-right:8px;margin-bottom:6px;}
+.tog-btn:hover{background:#f3f0ff;border-color:#c4b5fd;color:#7c3aed;}
+/* Five day panel */
+.fdpanel{margin-top:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:16px 20px;}
+.verdict-badge{display:inline-block;background:#16a34a;color:#fff;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;margin-right:10px;}
+.verdict-txt{font-size:13px;font-weight:600;color:#16a34a;}
+.fd-reason{display:flex;gap:10px;margin-bottom:7px;font-size:13px;color:#374151;line-height:1.6;}
+.fd-check{color:#16a34a;flex-shrink:0;}
+/* Week selector */
+.wk-row{display:flex;align-items:center;gap:12px;}
+.wk-btn{cursor:pointer;border:1px solid #e5e7eb;width:32px;height:32px;border-radius:50%;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;background:#fff;color:#6b7280;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.wk-btn:hover:not(:disabled){background:#f3f0ff;border-color:#c4b5fd;color:#7c3aed;}
+.wk-btn:disabled{opacity:.25;cursor:default;}
+.wk-box{background:#f3f0ff;border:1px solid #c4b5fd;border-radius:8px;padding:7px 20px;text-align:center;}
+.wk-num{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#7c3aed;line-height:1;}
+.wk-of{font-size:10px;color:#9ca3af;margin-top:1px;}
+.prog-bar-wrap{flex:1;height:5px;background:#e5e7eb;border-radius:3px;overflow:hidden;}
+.prog-bar-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#2563eb);border-radius:3px;transition:width .3s;}
+.prog-pct{font-size:11px;color:#9ca3af;flex-shrink:0;}
+/* Schedule strip */
+.sched-strip{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;}
+.sd{padding:6px 10px;border-radius:6px;border:1px solid transparent;}
+.sd.rest{background:#f9fafb;border-color:#f3f4f6;}
+.sd.upper{background:#f3f0ff;border-color:#ddd6fe;}
+.sd.lower{background:#eff6ff;border-color:#bfdbfe;}
+.sd-name{font-size:9px;letter-spacing:.1em;color:#9ca3af;text-transform:uppercase;}
+.sd-tag{font-size:11px;font-weight:500;margin-top:2px;}
+.sd.upper .sd-tag{color:#7c3aed;}
+.sd.lower .sd-tag{color:#2563eb;}
+.sd.rest .sd-tag{color:#d1d5db;}
+/* Planner */
+.planner-box{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:18px 20px;margin-top:10px;}
+.planner-hdr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.planner-title{font-size:13px;font-weight:600;color:#0f0f1a;}
+.planner-sub{font-size:11px;color:#9ca3af;margin-top:2px;}
+.plan-count{font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;}
+.plan-count.ok{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;}
+.plan-count.need{background:#fff7ed;color:#ea580c;border:1px solid #fed7aa;}
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.day-cell{cursor:pointer;border:2px solid transparent;border-radius:8px;padding:10px 4px;background:#f9fafb;display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .15s;}
+.day-cell.su{background:#f3f0ff;border-color:#7c3aed;}
+.day-cell.sl{background:#eff6ff;border-color:#2563eb;}
+.dc-name{font-size:11px;font-weight:600;letter-spacing:.03em;color:#9ca3af;}
+.day-cell.su .dc-name{color:#7c3aed;}
+.day-cell.sl .dc-name{color:#2563eb;}
+.dc-tag{font-size:10px;font-weight:700;}
+.day-cell.su .dc-tag{color:#7c3aed;}
+.day-cell.sl .dc-tag{color:#2563eb;}
+.dc-dot{width:6px;height:6px;border-radius:50%;background:#e5e7eb;}
+.day-cell.su .dc-dot{background:#7c3aed;}
+.day-cell.sl .dc-dot{background:#2563eb;}
+.plan-need{font-size:12px;color:#ea580c;margin-top:10px;}
+.plan-legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;}
+.leg-pill{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:6px;}
+.leg-pill.upper{background:#f3f0ff;border:1px solid #ddd6fe;}
+.leg-pill.lower{background:#eff6ff;border:1px solid #bfdbfe;}
+.leg-day{font-size:11px;font-weight:700;}
+.leg-pill.upper .leg-day{color:#7c3aed;}
+.leg-pill.lower .leg-day{color:#2563eb;}
+.leg-arr{font-size:11px;color:#9ca3af;}
+.leg-sess{font-size:11px;color:#374151;}
+/* Session buttons */
+.sess-btns{display:flex;gap:7px;flex-wrap:wrap;}
+.sess-btn{cursor:pointer;border:none;padding:9px 14px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:.04em;transition:all .2s;border-radius:6px;}
+.sess-btn.active{background:#7c3aed;color:#fff;}
+.sess-btn.upper{background:#f3f0ff;color:#7c3aed;border:1px solid #ddd6fe;}
+.sess-btn.lower{background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;}
+.sess-btn.upper:hover:not(.active){background:#ede9fe;}
+.sess-btn.lower:hover:not(.active){background:#dbeafe;}
+/* Session card */
+.sess-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:22px;}
+.sess-hdr{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:6px;}
+.sess-ey{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:4px;}
+.sess-ey.upper{color:#7c3aed;}
+.sess-ey.lower{color:#2563eb;}
+.sess-ttl{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#0f0f1a;}
+.sess-ttl span.upper{color:#7c3aed;}
+.sess-ttl span.lower{color:#2563eb;}
+.sess-focus{font-size:12px;color:#6b7280;line-height:1.6;margin-bottom:4px;}
+.sess-hint{font-size:11px;color:#9ca3af;margin-bottom:18px;}
+/* Ring */
+.ring-wrap{text-align:center;flex-shrink:0;}
+.ring-lbl{font-size:9px;color:#9ca3af;margin-top:2px;letter-spacing:.05em;}
+/* Exercise */
+.ex-card{border-left:3px solid;padding:12px 14px 12px 16px;margin-bottom:9px;border-radius:0 6px 6px 0;transition:background .2s;}
+.ex-card.done{background:#f0fdf4;}
+.ex-card:not(.done){background:#fafafa;}
+.ex-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.ex-name-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;}
+.ex-name{font-size:14px;font-weight:600;color:#0f0f1a;}
+.cat-pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:500;}
+.done-badge{font-size:11px;color:#16a34a;font-weight:600;}
+.ex-note{font-size:12px;color:#6b7280;line-height:1.5;}
+.prev-best{font-size:11px;color:#7c3aed;margin-top:3px;}
+.ex-right{text-align:right;flex-shrink:0;}
+.ex-sets{font-size:13px;font-weight:600;color:#0f0f1a;}
+.ex-rest{font-size:11px;color:#9ca3af;margin-top:2px;}
+.log-btn{margin-top:6px;cursor:pointer;background:#f3f0ff;border:none;color:#7c3aed;padding:4px 10px;border-radius:4px;font-size:11px;font-family:'DM Sans',sans-serif;font-weight:600;}
+.log-btn:hover{background:#ede9fe;}
+.log-panel{margin-top:12px;padding-top:12px;border-top:1px solid #f3f4f6;}
+.set-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.set-lbl{font-size:11px;color:#9ca3af;width:42px;flex-shrink:0;}
+.set-in{width:62px;padding:5px 8px;border-radius:5px;background:#f9fafb;border:1px solid #e5e7eb;color:#0f0f1a;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;}
+.set-in:focus{border-color:#7c3aed;background:#fff;}
+.set-x{font-size:11px;color:#9ca3af;}
+.set-chk{font-size:11px;color:#16a34a;}
+/* Progression */
+.prog-row{display:flex;gap:14px;padding:13px 16px;margin-bottom:7px;background:#f3f0ff;border-radius:8px;}
+.prog-wk{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:#7c3aed;flex-shrink:0;min-width:78px;}
+.prog-txt{font-size:13px;color:#374151;line-height:1.6;}
+/* Rules */
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px;}
+.rule-card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:13px 15px;}
+.rule-icon{font-size:19px;margin-bottom:5px;}
+.rule-title{font-size:12px;font-weight:600;color:#0f0f1a;margin-bottom:3px;}
+.rule-body{font-size:11px;color:#6b7280;line-height:1.6;}
+/* Progress tab */
+.pe-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px 18px;margin-bottom:20px;}
+.pe-name{font-size:13px;font-weight:600;color:#0f0f1a;margin-bottom:2px;}
+.pe-day{font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;}
+.pe-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.pe-pill{background:#f3f0ff;border:1px solid #ddd6fe;border-radius:6px;padding:7px 11px;min-width:60px;}
+.pe-wk{font-size:9px;color:#9ca3af;letter-spacing:.08em;}
+.pe-kg{font-size:14px;font-weight:700;color:#7c3aed;margin-top:1px;}
+.pe-reps{font-size:10px;color:#6b7280;}
+.bar-chart{display:flex;gap:3px;align-items:flex-end;height:30px;margin-top:4px;}
+.bar-col{flex:1;max-width:28px;border-radius:2px 2px 0 0;}
+.no-data{text-align:center;padding:48px 24px;}
+.no-data-icon{font-size:32px;margin-bottom:12px;}
+.no-data-txt{color:#9ca3af;font-size:14px;}
+/* Install tip */
+.tip-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px 16px;margin-bottom:14px;cursor:pointer;}
+.tip-title{font-size:12px;font-weight:600;color:#1d4ed8;margin-bottom:3px;}
+.tip-body{font-size:11px;color:#3b82f6;line-height:1.6;}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="tip-wrap" style="padding-top:14px;">
+  <div class="tip-box" id="tip-box">
+    <div class="tip-title">📲 Save to Home Screen for best experience</div>
+    <div class="tip-body">In Safari: tap Share → "Add to Home Screen". Your logs save automatically. Tap to dismiss.</div>
+  </div>
+</div>
+
+<div class="header">
+  <div class="eyebrow">Genesis Windsor · 4-Day Program</div>
+  <h1 class="h1 serif">Pull-Up &amp; Muscle<br><span>Growth Program</span></h1>
+  <div class="stat-row">
+    <div class="stat-box"><div class="stat-val serif">4</div><div class="stat-lbl">Days/wk</div></div>
+    <div class="stat-box"><div class="stat-val serif">12 wks</div><div class="stat-lbl">Duration</div></div>
+    <div class="stat-box"><div class="stat-val serif">Upper/Lower</div><div class="stat-lbl">Split</div></div>
+    <div class="stat-box"><div class="stat-val serif">Pull-ups + Glutes</div><div class="stat-lbl">Priority</div></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn on" id="tab-prog" onclick="switchTab('program')">Program</button>
+  <button class="tab-btn off" id="tab-prg" onclick="switchTab('progress')">📊 My Progress</button>
+</div>
+
+<!-- PROGRAM PANE -->
+<div id="pane-program">
+
+  <div class="wrap" style="margin-bottom:18px;">
+    <button class="tog-btn" onclick="tog('fdpanel')">▼ Should you do 5 days instead?</button>
+    <div id="fdpanel" style="display:none;">
+      <div class="fdpanel">
+        <div style="display:flex;align-items:center;margin-bottom:12px;">
+          <span class="verdict-badge">VERDICT</span><span class="verdict-txt">STICK WITH 4 DAYS</span>
+        </div>
+        <div class="fd-reason"><span class="fd-check">✓</span><span>At your training age, 4 days gives you the recovery you need to actually grow muscle.</span></div>
+        <div class="fd-reason"><span class="fd-check">✓</span><span>Pull-up skill work needs fresh tendons &amp; joints — too much frequency too soon slows progress.</span></div>
+        <div class="fd-reason"><span class="fd-check">✓</span><span>You'll get 48–72 hrs between upper days, which is the sweet spot for strength adaptation.</span></div>
+        <div class="fd-reason"><span class="fd-check">✓</span><span>5 days only becomes worth it once you've built a solid base (around 6–12 months in).</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-bottom:18px;">
+    <div class="sec-label">Current Week</div>
+    <div class="wk-row">
+      <button class="wk-btn" id="wk-prev" onclick="chWeek(-1)" disabled>&#8249;</button>
+      <div class="wk-box"><div class="wk-num serif" id="wk-disp">Week 1</div><div class="wk-of">of 12</div></div>
+      <button class="wk-btn" id="wk-next" onclick="chWeek(1)">&#8250;</button>
+      <div class="prog-bar-wrap"><div class="prog-bar-fill" id="wk-bar" style="width:8.33%"></div></div>
+      <span class="prog-pct" id="wk-pct">8%</span>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-bottom:18px;">
+    <div class="sec-label">This Week's Schedule</div>
+    <button class="tog-btn" id="plan-btn" onclick="togglePlanner()">📅 Edit Week 1 Schedule</button>
+    <button class="tog-btn" id="copy-btn" onclick="copyLast()" style="display:none;">&#8617; Copy Last Week</button>
+    <div id="strip-wrap"></div>
+    <div id="planner-wrap" style="display:none;"></div>
+  </div>
+
+  <div class="wrap" style="margin-bottom:18px;">
+    <div class="sec-label">Training Session</div>
+    <div class="sess-btns" id="sess-btns"></div>
+  </div>
+
+  <div class="wrap" style="margin-bottom:28px;">
+    <div class="sess-card" id="sess-card"></div>
+  </div>
+
+  <div class="wrap" style="margin-bottom:22px;">
+    <button class="tog-btn" onclick="tog('pull-prog')">▼ 12-Week Pull-Up Progression</button>
+    <div id="pull-prog" style="display:none;margin-top:10px;">
+      <div class="prog-row" style="border-left:3px solid #7c3aed;"><div class="prog-wk serif">Wks 1–3</div><div class="prog-txt">Learn the movements. Use assisted machine or thick band. Prioritise form over load.</div></div>
+      <div class="prog-row" style="border-left:3px solid #6d28d9;"><div class="prog-wk serif">Wks 4–6</div><div class="prog-txt">Reduce assistance. Increase negatives to 5 sec. Add small weight to all compounds.</div></div>
+      <div class="prog-row" style="border-left:3px solid #2563eb;"><div class="prog-wk serif">Wks 7–9</div><div class="prog-txt">Try 1–2 unassisted pull-up attempts each session. Reduce band/machine if close.</div></div>
+      <div class="prog-row" style="border-left:3px solid #1d4ed8;"><div class="prog-wk serif">Wks 10–12</div><div class="prog-txt">Full unassisted pull-ups within reach. Increase load on glute &amp; compound work.</div></div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-bottom:60px;">
+    <div class="sec-label">Key Rules</div>
+    <div class="rules-grid">
+      <div class="rule-card"><div class="rule-icon">📈</div><div class="rule-title">Progressive Overload</div><div class="rule-body">Add ~2.5kg when you hit the top rep range 2 sessions in a row.</div></div>
+      <div class="rule-card"><div class="rule-icon">🍗</div><div class="rule-title">Protein</div><div class="rule-body">~1.6–2g/kg daily (~103–129g). Non-negotiable for muscle growth.</div></div>
+      <div class="rule-card"><div class="rule-icon">😴</div><div class="rule-title">Sleep</div><div class="rule-body">8 hours. This is when muscle actually grows and pull-up strength adapts.</div></div>
+      <div class="rule-card"><div class="rule-icon">🍑</div><div class="rule-title">Glute Tip</div><div class="rule-body">Squeeze hard at the top of every hip thrust and kickback. Mind-muscle connection matters.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS PANE -->
+<div id="pane-progress" style="display:none;">
+  <div class="wrap" style="margin-bottom:16px;">
+    <p style="font-size:13px;color:#6b7280;">Your best set per week for each exercise you've logged.</p>
+  </div>
+  <div class="wrap" id="prog-content"></div>
+</div>
+
+<script>
+// ── Data ──────────────────────────────────────
+const WEEKS=12;
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const SESS_ORDER=["upper-a","lower-a","upper-b","lower-b"];
+const SMETA={
+  "upper-a":{name:"Upper A",sub:"Push + Pull Skill",type:"upper",tag:"UA"},
+  "lower-a":{name:"Lower A",sub:"Glute + Squat Focus",type:"lower",tag:"LA"},
+  "upper-b":{name:"Upper B",sub:"Pull Focus + Push Accessory",type:"upper",tag:"UB"},
+  "lower-b":{name:"Lower B",sub:"Glute + Hinge Focus",type:"lower",tag:"LB"}
+};
+const DEF_DAYS=[0,1,3,4];
+
+const PDAYS=[
+  {id:"upper-a",focus:"Pull-up progression is the centrepiece — do it first when fresh.",ex:[
+    {id:"ua-1",name:"Dead Hangs",sets:3,reps:"20–30s hold",rest:"60s",note:"Build grip & shoulder stability. Relax fully.",cat:"pull-skill",isTime:true},
+    {id:"ua-2",name:"Assisted Pull-Ups (Machine or Band)",sets:4,reps:"6–8",rest:"90s",note:"Use lightest assistance you can manage. Lower slowly (3s down).",cat:"pull-skill"},
+    {id:"ua-3",name:"Negative Pull-Ups",sets:3,reps:"4–5 negatives",rest:"90s",note:"Jump to the top, lower for 5 sec. Builds the exact strength needed.",cat:"pull-skill"},
+    {id:"ua-4",name:"Dumbbell Bench Press",sets:3,reps:"8–10",rest:"90s",note:"Control the descent. Don't flare elbows.",cat:"push"},
+    {id:"ua-5",name:"Seated Cable Row",sets:3,reps:"10–12",rest:"75s",note:"Squeeze shoulder blades. Don't shrug.",cat:"pull"},
+    {id:"ua-6",name:"Dumbbell Shoulder Press",sets:3,reps:"10–12",rest:"75s",note:"Sit upright on a bench for stability.",cat:"push"},
+    {id:"ua-7",name:"Tricep Rope Pushdown",sets:2,reps:"12–15",rest:"60s",note:"Elbows locked at sides.",cat:"accessory"},
+    {id:"ua-8",name:"Banded Pull-Apart",sets:2,reps:"15",rest:"45s",note:"Rear delt & scapula health. Light band.",cat:"accessory"}
+  ]},
+  {id:"lower-a",focus:"Glutes first. Hip thrust leads — do it before your legs are fatigued.",ex:[
+    {id:"la-1",name:"Barbell Hip Thrust",sets:4,reps:"8–10",rest:"90s",note:"🍑 #1 glute builder. Drive through heels, squeeze hard at the top. Use a pad on the bar.",cat:"glute"},
+    {id:"la-2",name:"Barbell Back Squat (or Goblet Squat)",sets:4,reps:"6–8",rest:"2 min",note:"Depth matters more than weight. Think 'push knees out' as you rise.",cat:"main"},
+    {id:"la-3",name:"Romanian Deadlift",sets:3,reps:"10–12",rest:"90s",note:"Hip hinge, soft knees, feel the hamstring & glute stretch. Slow lowering.",cat:"hinge"},
+    {id:"la-4",name:"Sumo Goblet Squat",sets:3,reps:"12–15",rest:"75s",note:"Wide stance, toes out. Targets inner glutes & adductors. Go deep.",cat:"glute"},
+    {id:"la-5",name:"Cable Glute Kickback",sets:3,reps:"15 each",rest:"60s",note:"Squeeze at the top. Keep hips level. Don't use momentum.",cat:"glute"},
+    {id:"la-6",name:"Calf Raises (Standing Machine)",sets:3,reps:"15–20",rest:"45s",note:"Full range — stretch at the bottom.",cat:"accessory"}
+  ]},
+  {id:"upper-b",focus:"More pull volume — biggest day for building the back & biceps you need for pull-ups.",ex:[
+    {id:"ub-1",name:"Lat Pulldown (Wide Grip)",sets:4,reps:"8–10",rest:"90s",note:"Pull to the collarbone. Lean back slightly. This is your pull-up pattern.",cat:"pull-skill"},
+    {id:"ub-2",name:"Assisted Pull-Up or Negative Pull-Up",sets:3,reps:"5–6",rest:"90s",note:"Alternate technique each week with Upper A.",cat:"pull-skill"},
+    {id:"ub-3",name:"Incline Dumbbell Press",sets:3,reps:"10–12",rest:"75s",note:"Upper chest. Slower and more controlled than flat bench.",cat:"push"},
+    {id:"ub-4",name:"Single Arm Dumbbell Row",sets:3,reps:"10–12 each",rest:"75s",note:"Drive elbow back and up. Full range of motion.",cat:"pull"},
+    {id:"ub-5",name:"Cable Lateral Raise",sets:3,reps:"12–15",rest:"60s",note:"Light weight. Lead with the elbow.",cat:"push"},
+    {id:"ub-6",name:"Alternating Dumbbell Curl",sets:3,reps:"10–12",rest:"60s",note:"Supinate at the top. No swinging.",cat:"accessory"},
+    {id:"ub-7",name:"Face Pulls (Cable)",sets:3,reps:"15",rest:"45s",note:"Rope at eye level. Pull to your forehead. Essential for shoulder health.",cat:"accessory"}
+  ]},
+  {id:"lower-b",focus:"Deadlift-pattern day with glute isolation to finish. Posterior chain priority.",ex:[
+    {id:"lb-1",name:"Conventional Deadlift",sets:4,reps:"5–6",rest:"2 min",note:"Push the floor away. Big breath before each rep. Main strength builder.",cat:"main"},
+    {id:"lb-2",name:"Bulgarian Split Squat",sets:3,reps:"8–10 each",rest:"90s",note:"Rear foot elevated. Lean torso slightly forward for more glute.",cat:"glute"},
+    {id:"lb-3",name:"Leg Press (High Foot Placement)",sets:3,reps:"10–12",rest:"90s",note:"🍑 High & wide foot placement = more glute. Don't lock knees at the top.",cat:"glute"},
+    {id:"lb-4",name:"Seated Leg Curl",sets:3,reps:"12–15",rest:"60s",note:"Control the return. Don't bounce at the bottom.",cat:"accessory"},
+    {id:"lb-5",name:"Abductor Machine (Hip Abduction)",sets:3,reps:"15–20",rest:"60s",note:"🍑 Outer glute (glute med). Go slow — don't just swing the weight.",cat:"glute"},
+    {id:"lb-6",name:"Ab Wheel Rollout or Plank",sets:3,reps:"8–10 reps / 35s",rest:"45s",note:"Core strength supports everything, including pull-ups.",cat:"core"}
+  ]}
+];
+
+const CC={
+  "pull-skill":"#7c3aed","pull":"#6d28d9","push":"#db2777",
+  "main":"#2563eb","hinge":"#d97706","glute":"#e11d48",
+  "unilateral":"#0891b2","accessory":"#6b7280","core":"#16a34a"
+};
+const CL={
+  "pull-skill":"Pull Skill","pull":"Pull","push":"Push",
+  "main":"Main Lift","hinge":"Hinge","glute":"🍑 Glute",
+  "unilateral":"Unilateral","accessory":"Accessory","core":"Core"
+};
+
+// ── State ─────────────────────────────────────
+const LK="laura_gym_logs_v3", SK="laura_gym_sched_v3", TK="laura_tip_v1";
+function lj(k,fb){try{const r=localStorage.getItem(k);return r?JSON.parse(r):fb;}catch{return fb;}}
+function sj(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
+
+let week=1, sess="upper-a", planOpen=false, exExp={};
+let logs=lj(LK,{}), scheds=lj(SK,{});
+
+function getSch(w){return scheds[w]||DEF_DAYS;}
+function setSch(w,d){scheds[w]=d;sj(SK,scheds);}
+function setLog(k,v){logs[k]=v;sj(LK,logs);}
+
+// ── Tip dismiss ───────────────────────────────
+(function(){
+  if(lj(TK,false)){const t=document.getElementById('tip-wrap');if(t)t.style.display='none';}
+  const b=document.getElementById('tip-box');
+  if(b)b.onclick=()=>{sj(TK,true);document.getElementById('tip-wrap').style.display='none';};
+})();
+
+// ── Tab ───────────────────────────────────────
+function switchTab(t){
+  document.getElementById('pane-program').style.display=t==='program'?'':'none';
+  document.getElementById('pane-progress').style.display=t==='progress'?'':'none';
+  document.getElementById('tab-prog').className='tab-btn '+(t==='program'?'on':'off');
+  document.getElementById('tab-prg').className='tab-btn '+(t==='progress'?'on':'off');
+  if(t==='progress')renderProgress();
+}
+
+// ── Toggle helper ─────────────────────────────
+function tog(id){const e=document.getElementById(id);e.style.display=e.style.display==='none'?'':'none';}
+
+// ── Week ──────────────────────────────────────
+function chWeek(d){
+  week=Math.max(1,Math.min(WEEKS,week+d));
+  document.getElementById('wk-disp').textContent='Week '+week;
+  document.getElementById('wk-bar').style.width=(week/WEEKS*100)+'%';
+  document.getElementById('wk-pct').textContent=Math.round(week/WEEKS*100)+'%';
+  document.getElementById('wk-prev').disabled=week<=1;
+  document.getElementById('wk-next').disabled=week>=WEEKS;
+  document.getElementById('plan-btn').textContent='📅 Edit Week '+week+' Schedule';
+  document.getElementById('copy-btn').style.display=week>1?'':'none';
+  exExp={};
+  renderStrip();renderSessBtns();renderSessCard();
+  if(planOpen)renderPlanner();
+}
+
+// ── Planner ───────────────────────────────────
+function togglePlanner(){
+  planOpen=!planOpen;
+  document.getElementById('planner-wrap').style.display=planOpen?'':'none';
+  document.getElementById('strip-wrap').style.display=planOpen?'none':'';
+  document.getElementById('plan-btn').textContent=(planOpen?'▲ Hide':'📅 Edit')+' Week '+week+' Schedule';
+  if(planOpen)renderPlanner();
+}
+function copyLast(){
+  if(week>1){setSch(week,[...getSch(week-1)]);renderStrip();renderSessBtns();renderSessCard();if(planOpen)renderPlanner();}
+}
+
+function renderStrip(){
+  const s=getSch(week);
+  document.getElementById('strip-wrap').innerHTML='<div class="sched-strip">'+
+    DAYS.map((d,i)=>{
+      const pos=s.indexOf(i),sm=pos!==-1?SMETA[SESS_ORDER[pos]]:null;
+      const cl=sm?sm.type:'rest';
+      return`<div class="sd ${cl}"><div class="sd-name">${d}</div><div class="sd-tag">${sm?sm.tag:'Rest'}</div></div>`;
+    }).join('')+'</div>';
+}
+
+function renderPlanner(){
+  const s=getSch(week),ok=s.length===4;
+  const cells=DAYS.map((d,i)=>{
+    const pos=s.indexOf(i),sm=pos!==-1?SMETA[SESS_ORDER[pos]]:null;
+    const cl=sm?'s'+(sm.type==='upper'?'u':'l'):'';
+    return`<button class="day-cell ${cl}" onclick="ptog(${i})">
+      <span class="dc-name">${d}</span>
+      ${sm?`<span class="dc-tag">${sm.tag}</span>`:''}
+      <span class="dc-dot"></span>
+    </button>`;
+  }).join('');
+  const legend=ok?s.map((di,i)=>{const m=SMETA[SESS_ORDER[i]];return`<div class="leg-pill ${m.type}"><span class="leg-day">${DAYS[di]}</span><span class="leg-arr">→</span><span class="leg-sess">${m.name}</span></div>`;}).join(''):'';
+  document.getElementById('planner-wrap').innerHTML=`<div class="planner-box">
+    <div class="planner-hdr">
+      <div><div class="planner-title">Week ${week} — Pick Your 4 Gym Days</div><div class="planner-sub">Sessions assigned in order: UA → LA → UB → LB</div></div>
+      <div class="plan-count ${ok?'ok':'need'}">${s.length}/4 selected</div>
+    </div>
+    <div class="day-grid">${cells}</div>
+    ${!ok?`<div class="plan-need">Select ${4-s.length} more day${4-s.length>1?'s':''} to complete this week.</div>`:''}
+    ${ok?`<div class="plan-legend">${legend}</div>`:''}
+  </div>`;
+}
+
+function ptog(di){
+  let s=[...getSch(week)];
+  const pos=s.indexOf(di);
+  if(pos!==-1){if(s.length>1){s.splice(pos,1);s.sort((a,b)=>a-b);}}
+  else if(s.length<4){s=[...s,di].sort((a,b)=>a-b);}
+  setSch(week,s);renderPlanner();renderSessBtns();renderSessCard();
+}
+
+// ── Session buttons ───────────────────────────
+function renderSessBtns(){
+  const s=getSch(week);
+  document.getElementById('sess-btns').innerHTML=SESS_ORDER.map((sid,i)=>{
+    const m=SMETA[sid],dl=s.length===4?DAYS[s[i]]:'—';
+    const cl=sess===sid?'active':m.type;
+    return`<button class="sess-btn ${cl}" onclick="selSess('${sid}')"><span style="opacity:.6;font-size:10px;">${dl} · </span>${m.name}</button>`;
+  }).join('');
+}
+function selSess(s){sess=s;exExp={};renderSessBtns();renderSessCard();}
+
+// ── Ring ──────────────────────────────────────
+function getSessionPct(pd,w){
+  let tot=0,done=0;
+  pd.ex.forEach(e=>{const sc=e.sets;tot+=sc;for(let i=0;i<sc;i++){const k=`${e.id}_w${w}_s${i}`;if(logs[k]?.weight&&logs[k]?.reps)done++;}});
+  return tot===0?0:Math.round(done/tot*100);
+}
+function ringHTML(pct){
+  const r=21,c=2*Math.PI*r,off=c*(1-pct/100),col=pct===100?'#16a34a':'#7c3aed';
+  return`<div class="ring-wrap"><div style="position:relative;width:50px;height:50px;">
+    <svg width="50" height="50" style="transform:rotate(-90deg)">
+      <circle cx="25" cy="25" r="${r}" fill="none" stroke="#e5e7eb" stroke-width="4"/>
+      <circle cx="25" cy="25" r="${r}" fill="none" stroke="${col}" stroke-width="4"
+        stroke-dasharray="${c}" stroke-dashoffset="${off}" stroke-linecap="round" style="transition:stroke-dashoffset .4s"/>
+    </svg>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:${col};font-family:'DM Sans',sans-serif;">${pct}%</div>
+  </div><div class="ring-lbl">DONE</div></div>`;
+}
+
+// ── Session card ──────────────────────────────
+function renderSessCard(){
+  const pd=PDAYS.find(d=>d.id===sess);
+  const m=SMETA[sess];
+  const s=getSch(week);
+  const si=SESS_ORDER.indexOf(sess);
+  const dl=s.length===4?DAYS[s[si]]+' · ':'';
+  const pct=getSessionPct(pd,week);
+
+  const exH=pd.ex.map(e=>{
+    const sc=e.sets,allDone=Array.from({length:sc}).every((_,i)=>{const k=`${e.id}_w${week}_s${i}`;return logs[k]?.weight&&logs[k]?.reps;});
+    const pb=getPB(e.id,week,sc);
+    const col=CC[e.cat]||'#9ca3af';
+    const exp=!!exExp[e.id];
+    let setRows='';
+    if(exp){for(let i=0;i<sc;i++){const k=`${e.id}_w${week}_s${i}`,v=logs[k]||{weight:'',reps:''};
+      setRows+=`<div class="set-row"><span class="set-lbl">Set ${i+1}</span>
+        <input class="set-in" type="number" inputmode="decimal" placeholder="${e.isTime?'secs':'kg'}" value="${v.weight}" onchange="upLog('${e.id}',${week},${i},'weight',this.value)">
+        <span class="set-x">×</span>
+        <input class="set-in" type="number" inputmode="decimal" placeholder="reps" value="${v.reps}" onchange="upLog('${e.id}',${week},${i},'reps',this.value)">
+        ${v.weight&&v.reps?'<span class="set-chk">✓</span>':''}
+      </div>`;
+    }}
+    return`<div class="ex-card${allDone?' done':''}" style="border-color:${col};">
+      <div class="ex-top">
+        <div style="flex:1;">
+          <div class="ex-name-row">
+            <span class="ex-name">${e.name}</span>
+            <span class="cat-pill" style="background:${col}22;color:${col};border:1px solid ${col}44;">${CL[e.cat]}</span>
+            ${allDone?'<span class="done-badge">✓ Done</span>':''}
+          </div>
+          <div class="ex-note">${e.note}</div>
+          ${pb?`<div class="prev-best">Last week: ${pb.w}kg × ${pb.r} reps</div>`:''}
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">${e.sets} × ${e.reps}</div>
+          <div class="ex-rest">Rest ${e.rest}</div>
+          <button class="log-btn" onclick="togEx('${e.id}')">${exp?'Hide':'Log'}</button>
+        </div>
+      </div>
+      ${exp?`<div class="log-panel">${setRows}</div>`:''}
+    </div>`;
+  }).join('');
+
+  document.getElementById('sess-card').innerHTML=`
+    <div class="sess-hdr">
+      <div>
+        <div class="sess-ey ${m.type}">${dl}Week ${week} · ${m.type==='upper'?'Upper Body':'Lower Body'}</div>
+        <h2 class="sess-ttl serif">${m.name}: <span class="${m.type}">${m.sub}</span></h2>
+      </div>
+      ${ringHTML(pct)}
+    </div>
+    <div class="sess-focus">💡 ${pd.focus}</div>
+    <div class="sess-hint">Tap "Log" on each exercise to record your sets.</div>
+    ${exH}`;
+}
+
+function getPB(eid,w,sc){
+  if(w<=1)return null;
+  let best=null;
+  for(let i=0;i<sc;i++){const k=`${eid}_w${w-1}_s${i}`,v=logs[k];if(!v)continue;const ww=parseFloat(v.weight),r=parseFloat(v.reps);if(!isNaN(ww)&&!isNaN(r)&&(!best||ww>best.w))best={w:ww,r};}
+  return best;
+}
+function togEx(eid){exExp[eid]=!exExp[eid];renderSessCard();}
+function upLog(eid,w,si,field,val){
+  const k=`${eid}_w${w}_s${si}`;
+  const cur=logs[k]||{weight:'',reps:''};
+  cur[field]=val;setLog(k,cur);
+  exExp[eid]=true;
+  renderSessCard();
+}
+
+// ── Progress ──────────────────────────────────
+function renderProgress(){
+  const allEx=PDAYS.flatMap(d=>d.ex);
+  const items=allEx.map(e=>{
+    const sc=e.sets;
+    const wb=Array.from({length:WEEKS},(_,wi)=>{
+      const sets=Array.from({length:sc},(_,si)=>logs[`${e.id}_w${wi+1}_s${si}`]).filter(Boolean);
+      if(!sets.length)return null;
+      return sets.reduce((b,s)=>{const ww=parseFloat(s.weight),r=parseFloat(s.reps);return(!isNaN(ww)&&!isNaN(r)&&(!b||ww>b.w))?{w:ww,r}:b;},null);
+    });
+    return{e,wb,has:wb.some(Boolean)};
+  }).filter(x=>x.has);
+
+  const c=document.getElementById('prog-content');
+  if(!items.length){c.innerHTML='<div class="no-data"><div class="no-data-icon">📊</div><div class="no-data-txt">No data yet — log your sets and come back here to see your progress.</div></div>';return;}
+
+  c.innerHTML=items.map(({e,wb})=>{
+    const entries=wb.map((b,i)=>b?{week:i+1,...b}:null).filter(Boolean);
+    const maxW=Math.max(...entries.map(x=>x.w));
+    const dn=PDAYS.find(d=>d.ex.find(ex=>ex.id===e.id));
+    const sn=dn?SMETA[dn.id].name:'';
+    const col=CC[e.cat]||'#7c3aed';
+    const pills=entries.map(x=>`<div class="pe-pill"><div class="pe-wk">WK ${x.week}</div><div class="pe-kg" style="color:${col};">${x.w}kg</div><div class="pe-reps">${x.r} reps</div></div>`).join('');
+    const bars=entries.length>1?`<div class="bar-chart">${entries.map(x=>`<div class="bar-col" style="height:${Math.max(8,x.w/maxW*30)}px;background:${col}88;" title="Wk ${x.week}: ${x.w}kg"></div>`).join('')}</div>`:'';
+    return`<div class="pe-card"><div class="pe-name">${e.name}</div><div class="pe-day">${sn}</div><div class="pe-pills">${pills}</div>${bars}</div>`;
+  }).join('');
+}
+
+// ── Init ──────────────────────────────────────
+renderStrip();renderSessBtns();renderSessCard();
+</script>
+</body>
+</html>
